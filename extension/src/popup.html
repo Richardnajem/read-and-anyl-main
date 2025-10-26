@@ -1,0 +1,176 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LinkedIn Job Automation</title>
+    <style>
+      body { 
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; 
+        margin: 12px; 
+        width: 380px; 
+        max-height: 600px;
+        overflow-y: auto;
+      }
+      button { 
+        padding: 8px 12px; 
+        border-radius: 8px; 
+        border: 1px solid #ccc; 
+        background: #111; 
+        color: #fff; 
+        cursor: pointer;
+        font-size: 12px;
+      }
+      button:hover { background: #333; }
+      button:disabled { background: #666; cursor: not-allowed; }
+      .row { 
+        display: flex; 
+        justify-content: space-between; 
+        align-items: center; 
+        margin: 8px 0; 
+      }
+      .col { 
+        display: flex; 
+        flex-direction: column; 
+        margin: 8px 0; 
+      }
+      label { font-weight: 600; font-size: 13px; }
+      input[type="checkbox"] { transform: scale(1.2); }
+      .hint { color: #666; font-size: 11px; margin: 4px 0; }
+      .section { 
+        border-top: 1px solid #eee; 
+        padding-top: 12px; 
+        margin-top: 12px; 
+      }
+      .section h4 { 
+        margin: 0 0 8px 0; 
+        font-size: 14px; 
+        color: #333; 
+      }
+      .status { 
+        padding: 6px 8px; 
+        border-radius: 4px; 
+        font-size: 11px; 
+        margin: 4px 0; 
+      }
+      .status.success { background: #d4edda; color: #155724; }
+      .status.error { background: #f8d7da; color: #721c24; }
+      .status.info { background: #d1ecf1; color: #0c5460; }
+      .button-group { 
+        display: flex; 
+        gap: 6px; 
+        flex-wrap: wrap; 
+      }
+      .button-group button { 
+        flex: 1; 
+        min-width: 0; 
+      }
+      .history-item { 
+        padding: 6px; 
+        border: 1px solid #eee; 
+        border-radius: 4px; 
+        margin: 4px 0; 
+        font-size: 11px; 
+      }
+      .history-item .title { font-weight: 600; }
+      .history-item .company { color: #666; }
+      .history-item .date { color: #999; font-size: 10px; }
+      .tabs { 
+        display: flex; 
+        border-bottom: 1px solid #eee; 
+        margin-bottom: 12px; 
+      }
+      .tab { 
+        padding: 6px 12px; 
+        cursor: pointer; 
+        border-bottom: 2px solid transparent; 
+        font-size: 12px; 
+      }
+      .tab.active { 
+        border-bottom-color: #0073b1; 
+        color: #0073b1; 
+        font-weight: 600; 
+      }
+      .tab-content { 
+        display: none; 
+      }
+      .tab-content.active { 
+        display: block; 
+      }
+    </style>
+  </head>
+  <body>
+    <h3>LinkedIn Job Automation</h3>
+    
+    <div class="tabs">
+      <div class="tab active" data-tab="automation">Automation</div>
+      <div class="tab" data-tab="history">History</div>
+      <div class="tab" data-tab="settings">Settings</div>
+    </div>
+
+    <!-- Automation Tab -->
+    <div class="tab-content active" id="automation-tab">
+      <div class="row">
+        <label>Enable on this site</label>
+        <input id="enabled" type="checkbox" />
+      </div>
+      <div class="row">
+        <label>Mode</label>
+        <select id="mode">
+          <option value="manual">Manual</option>
+          <option value="auto">Auto</option>
+        </select>
+      </div>
+      
+      <div class="section">
+        <h4>LinkedIn Features</h4>
+        <div class="row">
+          <label>Auto-apply to Easy Apply jobs</label>
+          <input id="linkedinAutoApply" type="checkbox" />
+        </div>
+        <div class="row">
+          <label>Auto-fill questions</label>
+          <input id="linkedinAutoFill" type="checkbox" />
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button id="answer">Draft & Fill Answers</button>
+        <button id="autoApply" disabled>Auto Apply</button>
+        <button id="scanJobs" disabled>Scan Jobs</button>
+      </div>
+      
+      <div id="status"></div>
+      <p class="hint">Configure your resume and persona in Settings. Works entirely offline.</p>
+    </div>
+
+    <!-- History Tab -->
+    <div class="tab-content" id="history-tab">
+      <div class="section">
+        <h4>Application History</h4>
+        <div id="applicationHistory">
+          <p class="hint">No applications yet. Start applying to jobs to see your history here.</p>
+        </div>
+        <button id="clearHistory" style="margin-top: 8px;">Clear History</button>
+      </div>
+      
+      <div class="section">
+        <h4>Question Bank</h4>
+        <div id="questionBank">
+          <p class="hint">Questions and answers will appear here as you apply to jobs.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Tab -->
+    <div class="tab-content" id="settings-tab">
+      <div class="section">
+        <h4>Quick Settings</h4>
+        <p class="hint">For full configuration, go to Extension Options</p>
+        <button id="openOptions">Open Options</button>
+      </div>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
